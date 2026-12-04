@@ -1,79 +1,56 @@
+import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, Pressable } from 'react-native';
 
 export default function App() {
+  const MAX = 20;
+  const [count, setCount] = useState(0);
+
+  const addPerson = () => {
+    if (count < MAX) {
+      setCount(count + 1);
+    }
+  };
+
+  const removePerson = () => {
+    if (count > 0) {
+      setCount(count - 1);
+    }
+  };
+
+  const reset = () => {
+    setCount(0);
+  };
+
+  const isFull = count >= MAX;
+
   return (
     <View style={styles.container}>
-      {/* ===== ส่วนหัวร้าน (ขั้นที่ 2) ===== */}
-      <View style={styles.header}>
-        <Image source={require('./assets/icon.png')} style={styles.logo} />
-        <View>
-          <Text style={styles.shopName}>NC Coffee</Text>
-          <Text style={styles.slogan}>กาแฟสดหน้าวิทยาลัย</Text>
-        </View>
+      <Text style={styles.title}>นับคิวเข้าห้องสมุด</Text>
+      <Text style={styles.subtitle}>รับคิวทั้งหมด {MAX} คิว</Text>
+
+      <View style={[styles.box, isFull && styles.boxFull]}>
+        <Text style={styles.count}>{count}</Text>
+        <Text style={styles.status}>
+          {isFull ? 'คิวเต็มแล้ว' : 'ว่าง ' + (MAX - count) + ' คิว'}
+        </Text>
       </View>
 
-      {/* ===== รายการเมนู (ขั้นที่ 3–4) ===== */}
-      <ScrollView contentContainerStyle={styles.list}>
-        <View style={styles.card}>
-          <Text style={styles.emoji}>☕</Text>
-          <View style={styles.info}>
-            <Text style={styles.name}>อเมริกาโน่</Text>
-            <Text style={styles.detail}>กาแฟดำ เข้มข้น หอมกรุ่น</Text>
-          </View>
-          <Text style={styles.price}>45 ฿</Text>
-        </View>
+      <View style={styles.row}>
+        <Pressable style={[styles.btn, styles.btnOut]} onPress={removePerson}>
+          <Text style={styles.btnText}>- ออก</Text>
+        </Pressable>
 
-        <View style={styles.card}>
-          <Text style={styles.emoji}>🥛</Text>
-          <View style={styles.info}>
-            <Text style={styles.name}>ลาเต้</Text>
-            <Text style={styles.detail}>กาแฟผสมนมสด นุ่มละมุน</Text>
-          </View>
-          <Text style={styles.price}>50 ฿</Text>
-        </View>
+        <Pressable style={[styles.btn, styles.btnIn]} onPress={addPerson}>
+          <Text style={styles.btnText}>+ เข้า</Text>
+        </Pressable>
+      </View>
 
-        <View style={styles.card}>
-          <Text style={styles.emoji}>🍵</Text>
-          <View style={styles.info}>
-            <Text style={styles.name}>ชาเขียวนม</Text>
-            <Text style={styles.detail}>มัทฉะแท้ หวานน้อยได้</Text>
-          </View>
-          <Text style={styles.price}>45 ฿</Text>
-        </View>
+      <Pressable onPress={reset}>
+        <Text style={styles.reset}>รีเซ็ต</Text>
+      </Pressable>
 
-        <View style={styles.card}>
-          <Text style={styles.emoji}>🍫</Text>
-          <View style={styles.info}>
-            <Text style={styles.name}>โกโก้เย็น</Text>
-            <Text style={styles.detail}>โกโก้เข้ม ๆ ชื่นใจ</Text>
-          </View>
-          <Text style={styles.price}>40 ฿</Text>
-        </View>
-
-        {/* ===== เมนูที่เพิ่มใหม่ 2 รายการ ===== */}
-        <View style={styles.card}>
-          <Text style={styles.emoji}>🧋</Text>
-          <View style={styles.info}>
-            <Text style={styles.name}>ชาไทยเย็น</Text>
-            <Text style={styles.detail}>ชาไทยแท้ หอมหวานมัน</Text>
-          </View>
-          <Text style={styles.price}>45 ฿</Text>
-        </View>
-
-        <View style={styles.card}>
-          <Text style={styles.emoji}>🍋</Text>
-          <View style={styles.info}>
-            <Text style={styles.name}>ชามะนาว</Text>
-            <Text style={styles.detail}>เปรี้ยวหวาน สดชื่นตื่นเต็มตา</Text>
-          </View>
-          <Text style={styles.price}>40 ฿</Text>
-        </View>
-      </ScrollView>
-
-      {/* ===== ส่วนท้าย (ขั้นที่ 5) ===== */}
-      <Text style={styles.footer}>เปิดทุกวัน 07:00 – 16:00 น.</Text>
-      <StatusBar style="light" />
+      <StatusBar style="auto" />
     </View>
   );
 }
@@ -81,66 +58,69 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFF8F0',
-  },
-  header: {
-    flexDirection: 'row',
+    backgroundColor: '#f5f7fa',
     alignItems: 'center',
-    gap: 12,
-    backgroundColor: '#6F4E37',
-    paddingTop: 60,
-    paddingBottom: 20,
-    paddingHorizontal: 20,
+    justifyContent: 'center',
+    padding: 20,
   },
-  logo: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-  },
-  shopName: {
-    fontSize: 24,
+  title: {
+    fontSize: 26,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: '#1e293b',
+    marginBottom: 6,
   },
-  slogan: {
-    fontSize: 14,
-    color: '#F3E5D8',
+  subtitle: {
+    fontSize: 16,
+    color: '#64748b',
+    marginBottom: 24,
   },
-  list: {
-    padding: 16,
-    gap: 12,
-  },
-  card: {
-    flexDirection: 'row',
+  box: {
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    backgroundColor: '#2563eb',
     alignItems: 'center',
-    gap: 12,
-    backgroundColor: '#FFFFFF',
-    padding: 16,
+    justifyContent: 'center',
+    marginBottom: 28,
+  },
+  boxFull: {
+    backgroundColor: '#dc2626',
+  },
+  count: {
+    fontSize: 64,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  status: {
+    fontSize: 18,
+    fontWeight: '600',
+    marginTop: 4,
+    color: '#ffffff',
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 16,
+    marginBottom: 20,
+  },
+  btn: {
+    paddingVertical: 14,
+    paddingHorizontal: 28,
     borderRadius: 12,
   },
-  emoji: {
-    fontSize: 36,
+  btnOut: {
+    backgroundColor: '#dfa323',
   },
-  info: {
-    flex: 1,
+  btnIn: {
+    backgroundColor: '#dfa323',
   },
-  name: {
+  btnText: {
+    color: '#ffffff',
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#3E2723',
   },
-  detail: {
-    fontSize: 14,
-    color: '#8D6E63',
-  },
-  price: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#6F4E37',
-  },
-  footer: {
-    textAlign: 'center',
-    padding: 16,
-    color: '#8D6E63',
+  reset: {
+    fontSize: 16,
+    color: '#64748b',
+    textDecorationLine: 'underline',
   },
 });
